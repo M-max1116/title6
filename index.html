@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+
+<title>おさかな定食</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Zen+Kurenaido&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:#ffffff;
+  overflow:hidden;
+}
+
+/* 全体 */
+.cover{
+  position:relative;
+  width:100vw;
+  height:100vh;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+/* スタート */
+.start{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:10;
+}
+
+.start::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:white;
+  opacity:0;
+  animation:flash 2.5s forwards;
+}
+
+.start::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  border:2px solid rgba(255,255,255,.8);
+  transform:translate(-50%,-50%) scale(0);
+  animation:shock 2.5s forwards;
+}
+
+
+/* タイトル */
+h1{
+  font-family:'Zen Kurenaido', cursive;
+  font-size:clamp(48px,8vw,120px);
+  letter-spacing:.12em;
+}
+
+.o{ color:#939C32; }
+.s{ color:#315498; }
+
+/* サブ */
+.sub{
+  margin-top:30px;
+  color:#315498;
+  font-size:18px;
+  text-align:center;
+}
+
+/* アニメ */
+@keyframes flash{
+  0%{ opacity:0; }
+  2%{ opacity:1; }
+  6%{ opacity:0; }
+  100%{ opacity:0; }
+}
+
+@keyframes shock{
+  0%{
+    transform:translate(-50%,-50%) scale(0);
+    opacity:1;
+  }
+  40%{
+    transform:translate(-50%,-50%) scale(12);
+    opacity:0;
+  }
+  100%{
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="cover">
+
+  <div class="start"></div>
+  <div class="track"></div>
+  <div class="scribble"></div>
+
+  <h1>
+    <span class="o">お</span><span class="s">さかな</span><span class="o">定食</span>
+  </h1>
+
+  <p class="sub">
+    ―走って生きる―<br>
+  </p>
+
+</div>
+
+</body>
+</html>
