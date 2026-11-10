@@ -1,0 +1,108 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Zen+Kurenaido&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 全体 */
+.cover {
+  position: relative;
+  width: 100%;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #ffffff;
+  overflow: hidden;
+  text-align: center;
+}
+
+/* スタート */
+.cover .start {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.cover .start::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: white;
+  opacity: 0;
+  animation: flash 2.5s forwards;
+}
+
+.cover .start::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.8);
+  transform: translate(-50%,-50%) scale(0);
+  animation: shock 2.5s forwards;
+}
+
+/* タイトル */
+.cover h1 {
+  font-family: 'Zen Kurenaido', cursive;
+  font-size: clamp(48px, 8vw, 120px);
+  font-weight: 400;
+  letter-spacing: .12em;
+  margin: 0;
+}
+
+.cover .o {
+  color: #939C32;
+}
+
+.cover .s {
+  color: #315498;
+}
+
+/* サブタイトル */
+.cover .sub {
+  margin-top: 30px;
+  color: #315498;
+  font-family: 'Zen Kurenaido', cursive;
+  font-size: 18px;
+  text-align: center;
+}
+
+/* アニメーション */
+@keyframes flash {
+  0% {
+    opacity: 0;
+  }
+  2% {
+    opacity: 1;
+  }
+  6% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes shock {
+  0% {
+    transform: translate(-50%,-50%) scale(0);
+    opacity: 1;
+  }
+  40% {
+    transform: translate(-50%,-50%) scale(12);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
